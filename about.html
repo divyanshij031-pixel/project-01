@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Project 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="cosmic">
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="site-nav-wrap">
+    <header class="site-nav">
+      <a class="brand-link" href="index.html">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Project 01</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="about.html" aria-current="page">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+      </nav>
+
+      <div class="theme-switcher" role="group" aria-label="Color palette">
+        <button class="swatch active" data-set="cosmic" title="Cosmic" aria-label="Cosmic theme"></button>
+        <button class="swatch" data-set="aurora" title="Aurora" aria-label="Aurora theme"></button>
+        <button class="swatch" data-set="sunset" title="Sunset" aria-label="Sunset theme"></button>
+      </div>
+    </header>
+  </div>
+
+  <main class="stage">
+    <section class="card" id="hero-card" aria-label="About Project 01">
+      <div class="top-bar">
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          <span>About &bull; Architecture &amp; Craft</span>
+        </div>
+      </div>
+
+      <h1>
+        <span class="gradient-text">Built for clarity and motion.</span>
+      </h1>
+
+      <p class="subtitle">
+        <strong>Project 01</strong> started as a luminous Hello World experiment and evolved into a
+        clean multi-page web experience—combining pure HTML, layered glassmorphism, and interactive
+        canvas physics with zero external frameworks.
+      </p>
+
+      <div class="feature-grid">
+        <article class="feature-tile">
+          <div class="feature-icon" aria-hidden="true">&#10022;</div>
+          <h2>Interactive Depth</h2>
+          <p>Cursor-reactive 3D perspective tilt, spotlight glass borders, and dynamic particle bursts.</p>
+        </article>
+
+        <article class="feature-tile">
+          <div class="feature-icon" aria-hidden="true">&#9672;</div>
+          <h2>Synced Palettes</h2>
+          <p>Switch between Cosmic, Aurora, and Sunset themes and keep your choice across every page.</p>
+        </article>
+
+        <article class="feature-tile">
+          <div class="feature-icon" aria-hidden="true">&#9889;</div>
+          <h2>Zero Dependencies</h2>
+          <p>Lightweight vanilla CSS and JavaScript that opens instantly right from your local filesystem.</p>
+        </article>
+      </div>
+
+      <div class="pill-row" aria-label="Technologies used">
+        <span class="tech-pill">Semantic HTML5</span>
+        <span class="tech-pill">CSS Custom Properties</span>
+        <span class="tech-pill">Backdrop Glassmorphism</span>
+        <span class="tech-pill">Canvas 2D Particles</span>
+        <span class="tech-pill">Reduced-Motion Aware</span>
+      </div>
+
+      <div class="actions">
+        <a class="btn-primary" href="contact.html">
+          <span>Get in Touch</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="btn-ghost" href="index.html">
+          <span>Back to Home</span>
+        </a>
+      </div>
+
+      <footer class="meta-footer">
+        <span class="greeting-readout">PAGE 02 &mdash; ABOUT</span>
+        <span id="clock">00:00:00</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

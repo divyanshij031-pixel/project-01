@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Project 01</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="cosmic">
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <div class="site-nav-wrap">
+    <header class="site-nav">
+      <a class="brand-link" href="index.html">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Project 01</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link active" href="contact.html" aria-current="page">Contact</a>
+      </nav>
+
+      <div class="theme-switcher" role="group" aria-label="Color palette">
+        <button class="swatch active" data-set="cosmic" title="Cosmic" aria-label="Cosmic theme"></button>
+        <button class="swatch" data-set="aurora" title="Aurora" aria-label="Aurora theme"></button>
+        <button class="swatch" data-set="sunset" title="Sunset" aria-label="Sunset theme"></button>
+      </div>
+    </header>
+  </div>
+
+  <main class="stage">
+    <section class="card" id="hero-card" aria-label="Contact Project 01">
+      <div class="top-bar">
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          <span>Contact &bull; Say Hello</span>
+        </div>
+      </div>
+
+      <h1>
+        <span class="gradient-text">Let&apos;s connect.</span>
+      </h1>
+
+      <p class="subtitle">
+        Have an idea, feedback, or just want to say hello? Drop a note below or reach out
+        through the direct channels alongside.
+      </p>
+
+      <div class="contact-layout">
+        <div>
+          <form class="contact-form" id="contact-form">
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input
+                class="input"
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Ada Lovelace"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="email">Email Address</label>
+              <input
+                class="input"
+                id="email"
+                name="email"
+                type="email"
+                placeholder="ada@example.com"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="topic">Topic</label>
+              <select class="select" id="topic" name="topic">
+                <option value="Say Hello">Say Hello</option>
+                <option value="Collaboration">Collaboration</option>
+                <option value="Design Feedback">Design Feedback</option>
+                <option value="General Inquiry">General Inquiry</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea
+                class="textarea"
+                id="message"
+                name="message"
+                placeholder="Tell us what you are building..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="actions">
+              <button class="btn-primary" type="submit">
+                <span>Send Message</span>
+                <span aria-hidden="true">&#10022;</span>
+              </button>
+              <a class="btn-ghost" href="about.html">Read About</a>
+            </div>
+          </form>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite">
+            <h2>Message queued, <span id="sender-name">friend</span>!</h2>
+            <p id="status-detail">
+              Thanks for reaching out. Since this is a static local demo, no network request was sent,
+              but your message preview is ready.
+            </p>
+            <div class="actions">
+              <button class="btn-primary" id="reset-form-btn" type="button">
+                <span>Send Another</span>
+              </button>
+              <a class="btn-ghost" href="index.html">Back to Home</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="contact-aside" aria-label="Direct contact details">
+          <div class="info-card">
+            <div class="info-label">Direct Email</div>
+            <div class="info-value" id="email-text">hello@project01.dev</div>
+            <button class="copy-btn" id="copy-email-btn" type="button">Copy address</button>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Availability</div>
+            <div class="info-value">Mon &ndash; Fri &bull; Fast Replies</div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-label">Explore Pages</div>
+            <div class="actions" style="margin-top: 0.45rem; gap: 0.55rem;">
+              <a class="btn-ghost" href="index.html" style="padding: 0.55rem 0.9rem; font-size: 0.85rem;">Home</a>
+              <a class="btn-ghost" href="about.html" style="padding: 0.55rem 0.9rem; font-size: 0.85rem;">About</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="meta-footer">
+        <span class="greeting-readout">PAGE 03 &mdash; CONTACT</span>
+        <span id="clock">00:00:00</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    (() => {
+      const form = document.getElementById("contact-form");
+      const statusBox = document.getElementById("form-status");
+      const senderName = document.getElementById("sender-name");
+      const statusDetail = document.getElementById("status-detail");
+      const resetBtn = document.getElementById("reset-form-btn");
+      const copyBtn = document.getElementById("copy-email-btn");
+      const emailText = document.getElementById("email-text").textContent.trim();
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get("name") || "").trim() || "friend";
+        const topic = String(data.get("topic") || "Say Hello");
+
+        senderName.textContent = name;
+        statusDetail.textContent =
+          `Your "${topic}" note is ready! Since Project 01 runs locally as static HTML, no external server call was made.`;
+
+        form.style.display = "none";
+        statusBox.classList.add("visible");
+
+        if (typeof window.spawnParticleBurst === "function") {
+          const rect = statusBox.getBoundingClientRect();
+          window.spawnParticleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 40);
+        }
+      });
+
+      resetBtn.addEventListener("click", () => {
+        form.reset();
+        statusBox.classList.remove("visible");
+        form.style.display = "grid";
+      });
+
+      copyBtn.addEventListener("click", async () => {
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(emailText);
+            copied = true;
+          } catch {
+            copied = false;
+          }
+        }
+        if (!copied) {
+          const temp = document.createElement("textarea");
+          temp.value = emailText;
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          try {
+            copied = document.execCommand("copy");
+          } catch {
+            copied = false;
+          }
+          document.body.removeChild(temp);
+        }
+        copyBtn.textContent = copied ? "Copied!" : emailText;
+        setTimeout(() => {
+          copyBtn.textContent = "Copy address";
+        }, 1800);
+      });
+    })();
+  </script>
+</body>
+</html>
